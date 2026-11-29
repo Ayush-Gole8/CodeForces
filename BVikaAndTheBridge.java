@@ -372,8 +372,25 @@ public class BVikaAndTheBridge {
     // [SOLVE]  ← Write your problem logic here
     // ─────────────────────────────────────────────────────────
     static void solve() {
-        int n = sc.nextInt();
-        // ...
+        int n = sc.nextInt(), k = sc.nextInt();
+        int[] last = new int[k + 1], m1 = new int[k + 1], m2 = new int[k + 1];
+
+        for (int i = 1; i <= n; i++) {
+            int col = sc.nextInt(), g = i - last[col] - 1;
+            if (g > m1[col]) { m2[col] = m1[col]; m1[col] = g; }
+            else if (g > m2[col]) m2[col] = g;
+            last[col] = i;
+        }
+
+        int ans = n;
+        for (int i = 1; i <= k; i++) {
+            int g = n - last[i];
+            if (g > m1[i]) { m2[i] = m1[i]; m1[i] = g; }
+            else if (g > m2[i]) m2[i] = g;
+            ans = Math.min(ans, Math.max(m1[i] >> 1, m2[i]));
+        }
+
+        println(ans);
     }
 
     // ─────────────────────────────────────────────────────────
